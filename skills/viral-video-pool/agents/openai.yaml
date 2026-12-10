@@ -1,0 +1,4 @@
+interface:
+  display_name: "爆款视频素材池"
+  short_description: "从产品、对标链接或本地视频生成可播放的素材池与逐镜头拆解"
+  default_prompt: "用 $viral-video-pool 根据我提供的产品、对标链接或视频文件生成素材池和爆款拆解。"

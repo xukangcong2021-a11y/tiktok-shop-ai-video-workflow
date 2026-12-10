@@ -1,0 +1,47 @@
+{
+  "market": {
+    "region_code": "US",
+    "region_name": "美国站",
+    "currency_symbol": "$",
+    "language_code": "en",
+    "language_display": "English (US)",
+    "localized_slang_rules": "使用地道美式口语表达，避免僵硬机翻；如做西班牙站请改为 Español de España（禁用拉美词 tenis/ahorita）"
+  },
+  "category": {
+    "name": "家居收纳 / 小家电",
+    "keywords": ["home organizer", "kitchen gadget"],
+    "priority_subcategories": ["桌面收纳", "厨房小工具", "季节刚需品"]
+  },
+  "selection_rules": {
+    "local_shipping_only": true,
+    "price_min": 18,
+    "price_max": 55,
+    "commission_rate_min_percent": 15,
+    "est_commission_min_amount": 3.5,
+    "max_linked_videos": 150,
+    "products_per_run": 3,
+    "prompts_per_product": 3,
+    "fetch_top_limit": 15
+  },
+  "storage": {
+    "vault_root_mac": "~/Desktop/爆款弹药库",
+    "vault_root_win": "%USERPROFILE%\\Desktop\\爆款弹药库",
+    "dedup_history": true
+  },
+  "video_generation": {
+    "studio_url": "https://ads.tiktok.com/creative/creativestudio/create",
+    "ego_browser_profile": "Default",
+    "mode": "Reference to video",
+    "model": "Dreamina Seedance 2.0 Fast",
+    "duration_seconds": 15,
+    "aspect_ratio": "9:16",
+    "max_concurrent_jobs": 5,
+    "forbid_human_face_reference": true
+  },
+  "feishu_sync": {
+    "enabled": true,
+    "app_token": "YOUR_FEISHU_BITABLE_APP_TOKEN",
+    "target_table_name": "表 3：AI视频与投流测款日报表",
+    "alert_chat_id": "YOUR_FEISHU_CHAT_ID_OPTIONAL"
+  }
+}

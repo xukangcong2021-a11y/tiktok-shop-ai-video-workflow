@@ -1,0 +1,30 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets & personal configs (NEVER commit)
+.env
+.env.*
+config/workflow.local.json
+config/mcp_config.json
+*token*
+*secret*
+*cookie*
+
+# Generated media & local vault outputs
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+output/
+vault_output/

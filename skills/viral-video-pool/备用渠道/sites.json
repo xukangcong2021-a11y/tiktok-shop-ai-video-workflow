@@ -1,0 +1,33 @@
+[
+  {
+    "name": "TikWM",
+    "url": "https://www.tikwm.com/",
+    "platform": "TikTok",
+    "status": "已实测公开视频解析与媒体完整解码。实际 CDN 文件大小可能和解析值不同，以时长和解码核验。",
+    "priority": 1,
+    "script": "scripts/tikwm_download.py"
+  },
+  {
+    "name": "效率坊",
+    "url": "https://www.xiaolvfang.com/",
+    "platform": "TikTok 等",
+    "status": "已实测公开视频下载。有每日额度，需要 Chrome 和 Playwright。",
+    "priority": 2,
+    "script": "scripts/tiktok_download.py"
+  },
+  {
+    "name": "TikTok 直连",
+    "url": "https://www.tiktok.com/",
+    "platform": "TikTok",
+    "status": "已实测以视频详情页会话取得有效媒体，需要 Chrome 和 Playwright。",
+    "priority": 3,
+    "script": "scripts/tiktok_browser_download.py"
+  },
+  {
+    "name": "下载狗",
+    "url": "https://www.xiazaitool.com/tiktok",
+    "platform": "TikTok 等",
+    "status": "手动备用入口，选择时检查当前额度及页面状态。",
+    "priority": 4
+  }
+]

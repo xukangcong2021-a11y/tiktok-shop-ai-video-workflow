@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>爆款素材池</title>
+  <link rel="stylesheet" href="pool.css">
+  <script src="data.js" defer></script>
+  <script src="pool.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="project">
+      <div>
+        <p class="eyebrow">爆款素材池</p>
+        <h1 id="product">视频素材</h1>
+        <p id="product-meta" class="project-meta" hidden></p>
+      </div>
+      <div id="coverage" class="coverage" aria-label="素材拆解进度"></div>
+    </header>
+
+    <div class="pool-layout">
+      <aside class="side-controls" aria-label="素材筛选和分页">
+        <div class="control-group">
+          <label for="query">搜素材</label>
+          <input type="search" id="query" placeholder="文案、博主、镜头标签">
+        </div>
+        <div class="control-group">
+          <label for="kind">素材类型</label>
+          <select id="kind"></select>
+        </div>
+        <div class="control-group">
+          <label for="platform">来源平台</label>
+          <select id="platform"></select>
+        </div>
+        <p class="listing-meta" id="range" aria-live="polite"></p>
+        <nav class="pagination" aria-label="素材分页">
+          <button id="prev" type="button">← 上一页</button>
+          <span class="page-indicator" id="page-indicator"></span>
+          <button id="next" type="button">下一页 →</button>
+        </nav>
+      </aside>
+
+      <div class="gallery">
+        <details id="patterns" class="patterns" hidden>
+          <summary>对标规律与产品复拍</summary>
+          <div id="pattern-list" class="pattern-list"></div>
+        </details>
+        <section class="cards" id="cards" aria-label="视频列表"></section>
+      </div>
+    </div>
+    <noscript><p class="empty">请开启 JavaScript 后查看素材池。</p></noscript>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
