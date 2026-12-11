@@ -2,20 +2,32 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SKILLS_TARGET="$HOME/.gemini/config/skills"
+TARGET_MODE="${1:-all}" # all | dsh | antigravity
 
-echo "=================================================="
+echo "============================================================"
 echo " TikTok Shop AI Video Workflow - macOS 一键部署"
-echo "=================================================="
+echo " 支持：DeepSeek Harness (dsh) & Antigravity（当前模式: $TARGET_MODE）"
+echo "============================================================"
 
-# 1. 部署核心 Skills 到 Antigravity 全局目录
-echo "[1/4] 正在部署核心 Skills 到 $SKILLS_TARGET ..."
-mkdir -p "$SKILLS_TARGET"
-for skill in product-video-vault product-intel-template viral-video-pool; do
-  rm -rf "$SKILLS_TARGET/$skill"
-  cp -R "$REPO_DIR/skills/$skill" "$SKILLS_TARGET/$skill"
-  echo "  ✅ 已安装 Skill: $skill"
-done
+install_skills_to() {
+  local dest_dir="$1"
+  mkdir -p "$dest_dir"
+  for skill in product-video-vault product-intel-template viral-video-pool; do
+    rm -rf "$dest_dir/$skill"
+    cp -R "$REPO_DIR/skills/$skill" "$dest_dir/$skill"
+  done
+  echo "  ✅ 已同步 3 个核心 Skills → $dest_dir"
+}
+
+# 1. 部署核心 Skills（同时兼容 DeepSeek Harness 与 Antigravity）
+echo "[1/4] 正在部署核心 Skills..."
+if [[ "$TARGET_MODE" == "all" || "$TARGET_MODE" == "dsh" ]]; then
+  install_skills_to "$HOME/.dsh/skills"
+  install_skills_to "$HOME/.agents/skills"
+fi
+if [[ "$TARGET_MODE" == "all" || "$TARGET_MODE" == "antigravity" ]]; then
+  install_skills_to "$HOME/.gemini/config/skills"
+fi
 
 # 2. 检查/安装基础媒体工具 (ffmpeg, yt-dlp)
 echo "[2/4] 检查媒体依赖 (ffmpeg / yt-dlp)..."
@@ -48,13 +60,15 @@ else
 fi
 
 echo ""
-echo "=================================================="
+echo "============================================================"
 echo " 部署完成！正在运行环境自检..."
-echo "=================================================="
+echo "============================================================"
 python3 "$REPO_DIR/scripts/doctor.py"
 echo ""
 echo "下一步（仅首次需要）："
 echo "  1. 登录 FastMoss CLI:  fastmoss login --oauth"
 echo "  2. 安装并在 ego-browser 中登录 TikTok 广告户后台: https://ads.tiktok.com/creative/creativestudio/create"
-echo "  3. （可选）参考 config/mcp_config.example.json 配置 Sorftime 与飞书 MCP"
-echo "  4. 复制 prompts/universal-3stage-workflow.md 替换市场/类目参数，发给 Antigravity 即可全自动运行！"
+echo "  3. （可选）配置 MCP："
+echo "     - DeepSeek Harness (dsh)：参考 config/dsh_cordis.patch.example.yml 合并到 ~/.dsh/cordis.patch.yml 并重启 dsh"
+echo "     - Antigravity：参考 config/mcp_config.example.json 合并到 MCP 配置"
+echo "  4. 复制 prompts/universal-3stage-workflow.md 替换市场/类目参数，发给你的 Agent 即可运行！"

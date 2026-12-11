@@ -1,0 +1,30 @@
+# DeepSeek Harness (dsh) MCP 配置示例
+# 使用方法：将下方内容合并到 ~/.dsh/cordis.patch.yml（Windows 为 %USERPROFILE%\.dsh\cordis.patch.yml）
+# 并将 YOUR_xxx 替换为真实凭证，或改用 !!js process.env.XXX 读取环境变量
+# 配置完成后重启 dsh，工具会自动挂载为 mcp__sorftime__* 与 mcp__lark__*
+
+- id: mcp-sorftime
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: sorftime
+    transport: stdio
+    command: npx
+    args: ['-y', 'sorftime-mcp']
+    env:
+      SORFTIME_API_KEY: 'YOUR_SORFTIME_API_KEY'
+
+- id: mcp-lark
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: lark
+    transport: stdio
+    command: npx
+    args:
+      - '-y'
+      - '@larksuiteoapi/lark-mcp'
+      - 'mcp'
+      - '-a'
+      - 'YOUR_FEISHU_APP_ID'
+      - '-s'
+      - 'YOUR_FEISHU_APP_SECRET'
+      - '--oauth'
