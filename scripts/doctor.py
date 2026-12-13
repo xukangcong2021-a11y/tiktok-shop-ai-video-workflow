@@ -75,19 +75,20 @@ def main() -> int:
         ("OpenClaw (~/.openclaw/skills)", home / ".openclaw" / "skills"),
         ("WorkBuddy/CodeBuddy (~/.codebuddy/skills)", home / ".codebuddy" / "skills"),
     ]
-    required_skills = ("product-video-vault", "product-intel-template", "viral-video-pool")
+    required_skills = ("product-video-vault", "product-intel-template", "viral-video-pool", "lingtu-ai-publish")
+    total_skills = len(required_skills)
     ready_count = 0
     for label, root in roots:
         found = [sk for sk in required_skills if (root / sk / "SKILL.md").is_file()]
-        if len(found) == len(required_skills):
+        if len(found) == total_skills:
             ready_count += 1
-            print(f"  ✅ {label}: 3/3 Skills 就绪")
+            print(f"  ✅ {label}: {total_skills}/{total_skills} Skills 就绪")
         elif root.parent.exists():
-            print(f"  ⚠️ {label}: {len(found)}/3 Skills（目录存在但未装齐）")
+            print(f"  ⚠️ {label}: {len(found)}/{total_skills} Skills（目录存在但未装齐）")
 
     if ready_count == 0:
         all_ok = False
-        print("  ❌ 尚未在任何 Agent Skills 目录检测到完整的 3 个核心 Skills，请先运行 install_mac.sh / install_win.ps1")
+        print(f"  ❌ 尚未在任何 Agent Skills 目录检测到完整的 {total_skills} 个核心 Skills，请先运行 install_mac.sh / install_win.ps1")
 
     print("-" * 68)
     print("🎉 所有核心依赖与至少 1 个 Agent 环境已就绪！" if all_ok else "⚠️ 存在缺失项，请按上方提示补装后再运行工作流。")

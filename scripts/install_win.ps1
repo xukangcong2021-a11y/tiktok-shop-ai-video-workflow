@@ -15,12 +15,12 @@ Write-Host "==================================================================" 
 
 function Install-SkillsTo([string]$Label, [string]$DestDir) {
     New-Item -ItemType Directory -Force -Path $DestDir | Out-Null
-    foreach ($skill in @("product-video-vault", "product-intel-template", "viral-video-pool")) {
+    foreach ($skill in @("product-video-vault", "product-intel-template", "viral-video-pool", "lingtu-ai-publish")) {
         $dest = Join-Path $DestDir $skill
         if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
         Copy-Item -Recurse -Force (Join-Path $RepoDir "skills\$skill") $dest
     }
-    Write-Host "  [OK] [$Label] 已部署 3 个核心 Skills -> $DestDir" -ForegroundColor Green
+    Write-Host "  [OK] [$Label] 已部署 4 个核心 Skills -> $DestDir" -ForegroundColor Green
 }
 
 Write-Host "[1/4] 正在部署核心 Skills..."
@@ -94,6 +94,9 @@ python (Join-Path $RepoDir "scripts\doctor.py")
 Write-Host ""
 Write-Host "下一步（仅首次需要）：" -ForegroundColor Yellow
 Write-Host "  1. 登录 FastMoss CLI:  fastmoss login --oauth"
-Write-Host "  2. 安装并在 ego-browser 中登录 TikTok 广告户后台: https://ads.tiktok.com/creative/creativestudio/create"
+Write-Host "  2. 安装 Ego Lite (ego-browser) 并登录以下两个后台："
+Write-Host "     - TikTok 广告户 AI 出片后台: https://ads.tiktok.com/creative/creativestudio/create"
+Write-Host "     - 灵途 AI 矩阵发布后台:      https://app.ailingtu.com/video-post （授权多个带货账号）"
 Write-Host "  3. （可选）按你使用的 Agent 配置 MCP（详见 README.md 的主流 Agent 对照表与 config\ 目录）"
 Write-Host "  4. 复制 prompts\universal-3stage-workflow.md 替换站点/类目参数，发给任意 Agent 即可运行！"
+Write-Host "  5. 看片选定成片后，直接对 Agent 说：『用灵途AI发布，商品ID xxxxxx，发到账号 xxx』即可自动定时发布。"

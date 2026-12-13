@@ -4,8 +4,9 @@ globs:
 alwaysApply: true
 ---
 
-执行 TikTok Shop 选品、爆款视频弹药库或 AI 批量出片任务时，请严格遵循本仓库 `AGENTS.md`、`prompts/universal-3stage-workflow.md` 及 `skills/` 下三个核心 `SKILL.md` 规范：
+执行 TikTok Shop 选品、爆款视频弹药库、AI 批量出片或灵途 AI 定时发布任务时，请严格遵循本仓库 `AGENTS.md`、`prompts/universal-3stage-workflow.md` 及 `skills/` 下四个核心 `SKILL.md` 规范：
 1. 选品优先调用 `fastmoss` CLI / Sorftime MCP（省额度模式），自动去重历史弹药库；
 2. 下载原片并运行 `viral-video-pool` 抽帧与本地 Whisper 转写；
-3. 按 Clipcat 9 模块输出目标市场地道母语提示词，绑定 `@Image1`/`@Image2`，严禁人脸垫图并标注 3 秒真机替换镜头；
-4. 出片仅限通过 `ego-browser` 操作 TikTok Symphony Creative Studio，遇登录过期/验证码/额度不足立即熔断。
+3. 按 Clipcat 9 模块输出目标市场地道母语提示词，绑定 `@Image1`/`@Image2`，严禁人脸垫图并标注 3 秒真机替换镜头，保持包装空白无字且不生成屏幕烧录字幕；
+4. 出片仅限通过 `ego-browser` 操作 TikTok Symphony Creative Studio，遇登录过期/验证码/额度不足立即熔断；
+5. 发布通过 `lingtu-ai-publish` 操作灵途 AI（`app.ailingtu.com`），1:1 匹配本土文案、单账号每日总量 ≤ 6 条按优先时段错峰、100% 勾选「标识 AI 生成」并在发布明细核验落盘。

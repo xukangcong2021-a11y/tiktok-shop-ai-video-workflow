@@ -36,7 +36,19 @@
     "duration_seconds": 15,
     "aspect_ratio": "9:16",
     "max_concurrent_jobs": 5,
-    "forbid_human_face_reference": true
+    "forbid_human_face_reference": true,
+    "anti_garble_text_rules": "所有包装盒及背景物品保持100%空白无字无Logo，画面不生成任何屏幕烧录字幕"
+  },
+  "publishing": {
+    "platform": "lingtu-ai",
+    "publish_url": "https://app.ailingtu.com/video-post",
+    "scene": "TikTok 带货视频",
+    "target_accounts": ["YOUR_ACCOUNT_HANDLE_1", "YOUR_ACCOUNT_HANDLE_2"],
+    "max_posts_per_account_per_day": 6,
+    "use_priority_time_slots": true,
+    "priority_time_slots": ["09:00-11:00", "12:00-14:00", "18:00-22:00"],
+    "mark_ai_generated": true,
+    "auto_add_to_showcase": true
   },
   "feishu_sync": {
     "enabled": true,

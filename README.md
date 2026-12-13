@@ -1,7 +1,7 @@
-# TikTok Shop 全站点自动化选品 × 爆款弹药库 × Symphony AI 批量出片工作流
+# TikTok Shop 全站点自动化选品 × 爆款弹药库 × AI 出片 × 灵途 AI 矩阵发布工作流
 
-> 面向跨境电商团队的 **全主流 AI Agent 通用工作流**（FastMoss / Sorftime + `viral-video-pool` + TikTok Symphony Creative Studio + 飞书多维表格）。  
-> **不限站点、不限类目、不限 Agent 框架**：一套仓库同时适配 **Claude Code、OpenAI Codex CLI、Cursor、DeepSeek Harness (`dsh`)、Antigravity、Gemini CLI、OpenCode、Windsurf、Trae、Cline / Roo Code、OpenClaw、WorkBuddy**。
+> 面向跨境电商团队的 **全主流 AI Agent 通用工作流**（FastMoss / Sorftime + `viral-video-pool` + TikTok Symphony Creative Studio + 飞书多维表格 + **灵途 AI 批量定时发布**）。  
+> **不限站点、不限类目、不限 Agent 框架、支持 macOS & Windows 多账号矩阵运营**：一套仓库同时适配 **Claude Code、OpenAI Codex CLI、Cursor、DeepSeek Harness (`dsh`)、Antigravity、Gemini CLI、OpenCode、Windsurf、Trae、Cline / Roo Code、OpenClaw、WorkBuddy**。
 
 ---
 
@@ -9,10 +9,12 @@
 
 ```mermaid
 flowchart LR
-    A["阶段 1：省额度选品与取证<br/>FastMoss CLI + Sorftime MCP<br/>自动扫描历史目录去重"] --> B["素材池与离线转写<br/>viral-video-pool + yt-dlp<br/>ffmpeg 关键帧 + Whisper"]
-    B --> C["Clipcat 9 模块提示词库<br/>@Image1/@Image2 无脸锁定<br/>3视角 × 15s / 9:16 + 3s实拍替换位"]
-    C --> D["阶段 2：Symphony 批量出片<br/>ego-browser 登录态<br/>Dreamina Seedance 2.0 Fast<br/>异常熔断与并发队列控制"]
-    D --> E["阶段 3：离线看板与团队同步<br/>单文件深色看板 index.html<br/>飞书多维表格同步 / JSON 兜底"]
+    A["阶段 1：省额度选品与取证<br/>FastMoss CLI + Sorftime MCP<br/>自动扫描历史目录去重"] --> B["阶段 2：素材池与离线转写<br/>viral-video-pool + yt-dlp<br/>ffmpeg 关键帧 + Whisper"]
+    B --> C["Clipcat 9 模块提示词库<br/>@Image1/@Image2 无脸锁定<br/>空白无字盒 · 3s实拍替换位"]
+    C --> D["阶段 3：Symphony 批量出片<br/>ego-browser 登录态<br/>Dreamina Seedance 2.0 Fast<br/>ffprobe 质检 + 离线看板 + 飞书"]
+    D --> E["阶段 4：灵途 AI 定时错峰发布<br/>1:1 本土文案 · 选号/自动加窗<br/>优先时段(≤6条/天) · AI标识"]
+    E --> F["阶段 5：流量复盘与爆款加投<br/>放大高播基因扩产下批 6 条"]
+    F --> D
 ```
 
 ---
@@ -57,6 +59,7 @@ tiktok-shop-ai-video-workflow/
 │       ├── us-home-gadgets.md             # 美国站 (US) · 家居收纳/小家电
 │       └── uk-beauty-skincare.md          # 英国站 (UK) · 美妆护肤
 ├── skills/                                # 核心 Skills 源码（纯 Markdown + Python，跨 Agent 通用）
+│   ├── lingtu-ai-publish/                 # 灵途 AI 批量定时发布、多账号选品加窗与 AI 标识规范
 │   ├── product-video-vault/               # 爆款弹药库与 Clipcat 9 模块规范
 │   ├── product-intel-template/            # 深色商业看板样式与组件规范
 │   └── viral-video-pool/                  # 爆款原片下载、关键帧拼图与转写工具
@@ -89,29 +92,49 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
 安装脚本会自动完成：
-1. 将 3 个核心 Skills 安装到通用跨 Agent 目录 `~/.agents/skills/`，并**自动检测本机已安装的所有主流 Agent** 同步安装；
+1. 将 4 个核心 Skills（含 `lingtu-ai-publish`）安装到通用跨 Agent 目录 `~/.agents/skills/`，并**自动检测本机已安装的所有主流 Agent** 同步安装；
 2. 安装媒体处理依赖 `ffmpeg`、`ffprobe`、`yt-dlp`；
 3. 安装离线语音转写引擎（macOS 安装 `mlx-whisper`，Windows 安装 `faster-whisper`）；
 4. 安装 `fastmoss` CLI，并运行 `python3 scripts/doctor.py` 输出体检报告。
 
 ---
 
-### 第 2 步：登录数据源与 TikTok 广告户（仅首次需要）
+### 第 2 步：登录数据源、TikTok 广告户与灵途 AI（仅首次需要）
 
 1. **FastMoss CLI 授权（覆盖 ES / US / UK / 东南亚等全站点）**：
    ```bash
    fastmoss login --oauth
    fastmoss whoami
    ```
-2. **安装并登录 `ego-browser`（用于 TikTok 广告户后台出片）**：
+2. **安装并登录 `ego-browser`（用于 Symphony AI 出片 & 灵途 AI 矩阵发布）**：
    - 安装 Ego Lite 并确保 `ego-browser` 命令在终端可用；
-   - 在浏览器中打开并登录你的 TikTok 广告户后台：`https://ads.tiktok.com/creative/creativestudio/create`，确认右上角有可用 Credits 积分；
+   - 在浏览器中打开并登录你的 **TikTok 广告户后台**：`https://ads.tiktok.com/creative/creativestudio/create`，确认右上角有可用 Credits 积分；
+   - 在同一个浏览器 Profile 中打开并登录你的 **灵途 AI 后台**：`https://app.ailingtu.com/video-post`，确认待运营的多个带货账号均已授权且状态为「有效」；
    - 查看本机 Profile 名称（后续填入任务参数区）：
      ```bash
      ego-browser nodejs -e 'console.log(await profiles())'
      ```
 3. **（可选）按你使用的 Agent 配置 Sorftime MCP 与飞书 `lark-mcp`**：
    - 对照上方「主流 AI Agent 全兼容配置对照表」，将对应模板中的 `YOUR_SORFTIME_API_KEY`、`YOUR_FEISHU_APP_ID`、`YOUR_FEISHU_APP_SECRET` 替换为真实凭证并合并到本机配置即可（**切勿把真实密钥提交回 Git**）。
+
+---
+
+### Windows 电脑多账号部署速查（5 分钟上线）
+
+在新的 Windows 运营电脑上部署整套选品 + 出片 + 多账号发布工作流：
+1. 提前安装 **Git**、**Python 3.10+**、**Node.js 18+** 与 **Ego Lite (`ego-browser`)**；
+2. 打开 PowerShell 执行：
+   ```powershell
+   git clone https://github.com/xukangcong2021-a11y/tiktok-shop-ai-video-workflow.git
+   cd tiktok-shop-ai-video-workflow
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   .\scripts\install_win.ps1
+   ```
+3. 运行 `fastmoss login --oauth`，并在 `ego-browser` 中登录 `ads.tiktok.com` 与 `app.ailingtu.com`；
+4. 日常直接用一句话指挥任意 Agent：
+   - **选品建库并出片**：发送 `prompts/universal-3stage-workflow.md`（修改站点、类目与本地路径）；
+   - **看片后一键发布**：`“这几条视频可以，商品 ID 是 1234567890，帮我用灵途 AI 定时发到账号 <账号名>”`（Agent 会自动生成对应本土文案、核查每日 ≤ 6 条上限、按优先时段错峰、100% 勾选 AI 标识并在发布明细核验）；
+   - **爆款扩产加投**：发送 TikTok 播放截图 + `“这款流量不错，继续做多 6 条视频”`。
 
 ---
 

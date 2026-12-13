@@ -15,11 +15,11 @@ install_skills_to() {
   local label="$1"
   local dest_dir="$2"
   mkdir -p "$dest_dir"
-  for skill in product-video-vault product-intel-template viral-video-pool; do
+  for skill in product-video-vault product-intel-template viral-video-pool lingtu-ai-publish; do
     rm -rf "$dest_dir/$skill"
     cp -R "$REPO_DIR/skills/$skill" "$dest_dir/$skill"
   done
-  echo "  ✅ [$label] 已部署 3 个核心 Skills → $dest_dir"
+  echo "  ✅ [$label] 已部署 4 个核心 Skills → $dest_dir"
 }
 
 echo "[1/4] 正在部署核心 Skills..."
@@ -102,6 +102,9 @@ python3 "$REPO_DIR/scripts/doctor.py"
 echo ""
 echo "下一步（仅首次需要）："
 echo "  1. 登录 FastMoss CLI:  fastmoss login --oauth"
-echo "  2. 安装并在 ego-browser 中登录 TikTok 广告户后台: https://ads.tiktok.com/creative/creativestudio/create"
+echo "  2. 安装并在 ego-browser 中登录以下两个后台："
+echo "     - TikTok 广告户 AI 出片后台: https://ads.tiktok.com/creative/creativestudio/create"
+echo "     - 灵途 AI 矩阵发布后台:      https://app.ailingtu.com/video-post （授权多个带货账号）"
 echo "  3. （可选）按你使用的 Agent 配置 MCP（详见 README.md 的主流 Agent 对照表与 config/ 目录）"
 echo "  4. 复制 prompts/universal-3stage-workflow.md 替换站点/类目参数，发给任意 Agent 即可运行！"
+echo "  5. 看片选定成片后，直接对 Agent 说：『用灵途AI发布，商品ID xxxxxx，发到账号 xxx』即可自动定时发布。"
