@@ -1,7 +1,7 @@
 # TikTok Shop 通用三阶段自动化选品 × 爆款弹药库 × AI 批量出片工作流
 
-> 使用方法：复制下方提示词发给 **DeepSeek Harness (`dsh`)** 或 **Antigravity**，仅需把开头「任务参数区」中的 `{{...}}` 替换成你本次要跑的**目标站点、类目、客单价、语言与飞书表格 Token**，即可全自动执行。
-> （注：在 `dsh` 中 MCP 工具通常挂载为 `mcp__sorftime__*`、`mcp__lark__*`，Skills 位于 `~/.dsh/skills/` 或 `~/.agents/skills/`。）
+> 使用方法：复制下方提示词发给任意主流 AI Agent（**Claude Code / OpenAI Codex / Cursor / DeepSeek Harness (`dsh`) / Antigravity / Gemini CLI / OpenCode / Windsurf / Cline / OpenClaw / WorkBuddy**），仅需把开头「任务参数区」中的 `{{...}}` 替换成你本次要跑的**目标站点、类目、客单价、语言与飞书表格 Token**，即可全自动执行。
+> （注：不同 Agent 的 MCP 工具前缀略有差异，如 `dsh` 为 `mcp__sorftime__*` / `mcp__lark__*`，Agent 会按当前已挂载工具自动调用。）
 
 ---
 

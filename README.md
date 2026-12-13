@@ -1,7 +1,7 @@
 # TikTok Shop 全站点自动化选品 × 爆款弹药库 × Symphony AI 批量出片工作流
 
-> 面向跨境电商团队的 **DeepSeek Harness (`dsh`) / Antigravity + FastMoss / Sorftime + viral-video-pool + TikTok Symphony Creative Studio + 飞书多维表格** 端到端自动化工作流。  
-> **不限站点、不限类目、双 Agent 框架开箱兼容**：只需替换任务参数（站点 `US / UK / ES / MX / DE / MY / TH / ID / VN / PH / JP`、目标类目、客单价带与目标语言），即可全自动完成「选品取证 → 原片关键帧与离线转写 → Clipcat 9 模块提示词生成 → TikTok 广告户后台批量出片 → 离线深色看板交付 → 飞书驾驶舱同步」。
+> 面向跨境电商团队的 **全主流 AI Agent 通用工作流**（FastMoss / Sorftime + `viral-video-pool` + TikTok Symphony Creative Studio + 飞书多维表格）。  
+> **不限站点、不限类目、不限 Agent 框架**：一套仓库同时适配 **Claude Code、OpenAI Codex CLI、Cursor、DeepSeek Harness (`dsh`)、Antigravity、Gemini CLI、OpenCode、Windsurf、Trae、Cline / Roo Code、OpenClaw、WorkBuddy**。
 
 ---
 
@@ -17,43 +17,67 @@ flowchart LR
 
 ---
 
+## 主流 AI Agent 全兼容配置对照表
+
+本仓库根目录已内置 [`AGENTS.md`](AGENTS.md)、[`CLAUDE.md`](CLAUDE.md) 与 [`.cursor/rules/tiktok-workflow.mdc`](.cursor/rules/tiktok-workflow.mdc)，**打开仓库即可被主流 Agent 自动识别**；运行一键脚本（默认 `auto` 模式）会自动检测本机已装的所有 Agent 并同步 Skills：
+
+| 主流 Agent | Skills 全局目录（脚本自动部署） | MCP 配置文件位置 | 对应配置模板 |
+| :--- | :--- | :--- | :--- |
+| **Claude Code** | `~/.claude/skills/` | `~/.claude.json` 或 `claude mcp add` | [`config/mcp_config.example.json`](config/mcp_config.example.json) |
+| **OpenAI Codex CLI** | `~/.codex/skills/` + `~/.agents/skills/` | `~/.codex/config.toml` | [`config/codex_config.example.toml`](config/codex_config.example.toml) |
+| **Cursor** | `~/.cursor/skills/` + `.cursor/rules/` | `~/.cursor/mcp.json` | [`config/mcp_config.example.json`](config/mcp_config.example.json) |
+| **DeepSeek Harness (`dsh`)** | `~/.dsh/skills/` + `~/.agents/skills/` | `~/.dsh/cordis.patch.yml` | [`config/dsh_cordis.patch.example.yml`](config/dsh_cordis.patch.example.yml) |
+| **Antigravity (`agy`)** | `~/.gemini/config/skills/` | `~/.gemini/antigravity/mcp_config.json` | [`config/mcp_config.example.json`](config/mcp_config.example.json) |
+| **Gemini CLI** | `~/.gemini/skills/` | `~/.gemini/settings.json` | [`config/mcp_config.example.json`](config/mcp_config.example.json) |
+| **OpenCode** | `~/.config/opencode/skills/` + `~/.agents/skills/` | `~/.config/opencode/opencode.json` | [`config/opencode.example.json`](config/opencode.example.json) |
+| **Windsurf / Trae / Cline** | `~/.codeium/windsurf/skills/` + `~/.agents/skills/` | `~/.codeium/windsurf/mcp_config.json`（或 IDE MCP 设置） | [`config/mcp_config.example.json`](config/mcp_config.example.json) |
+| **OpenClaw** | `~/.openclaw/skills/` + `~/.agents/skills/` | OpenClaw MCP 配置 | [`config/mcp_config.example.json`](config/mcp_config.example.json) |
+| **WorkBuddy / CodeBuddy** | `~/.codebuddy/skills/` + `~/.agents/skills/` | CodeBuddy MCP 配置 | [`config/mcp_config.example.json`](config/mcp_config.example.json) |
+
+---
+
 ## 仓库目录结构
 
 ```text
 tiktok-shop-ai-video-workflow/
 ├── README.md                              # 本配置与使用指南
+├── AGENTS.md                              # 通用 Agent 自动加载指令（Codex/dsh/OpenCode/Cursor 等）
+├── CLAUDE.md                              # Claude Code 自动加载入口
+├── .cursor/rules/tiktok-workflow.mdc      # Cursor 自动加载规则
 ├── config/
 │   ├── workflow.example.json              # 通用任务参数模板（站点/类目/价格/佣金/语言/飞书）
-│   ├── dsh_cordis.patch.example.yml       # DeepSeek Harness (dsh) MCP 脱敏配置模板（YAML）
-│   └── mcp_config.example.json            # Antigravity MCP 脱敏配置模板（JSON）
+│   ├── mcp_config.example.json            # 标准 JSON MCP 模板（Claude/Cursor/Windsurf/Antigravity 等）
+│   ├── dsh_cordis.patch.example.yml       # DeepSeek Harness (dsh) YAML MCP 模板
+│   ├── codex_config.example.toml          # OpenAI Codex CLI TOML MCP 模板
+│   └── opencode.example.json              # OpenCode JSON MCP 模板
 ├── prompts/
 │   ├── universal-3stage-workflow.md       # ⭐ 通用三阶段执行 Prompt 主模板
 │   └── examples/                          # 多站点/多类目开箱示例
 │       ├── es-women-shoes.md              # 西班牙站 (ES) · 女鞋
 │       ├── us-home-gadgets.md             # 美国站 (US) · 家居收纳/小家电
 │       └── uk-beauty-skincare.md          # 英国站 (UK) · 美妆护肤
-├── skills/                                # 核心 Antigravity Skills 源码
+├── skills/                                # 核心 Skills 源码（纯 Markdown + Python，跨 Agent 通用）
 │   ├── product-video-vault/               # 爆款弹药库与 Clipcat 9 模块规范
 │   ├── product-intel-template/            # 深色商业看板样式与组件规范
 │   └── viral-video-pool/                  # 爆款原片下载、关键帧拼图与转写工具
 └── scripts/
-    ├── install_mac.sh                     # macOS 一键部署脚本
-    ├── install_win.ps1                    # Windows PowerShell 一键部署脚本
-    └── doctor.py                          # 跨平台环境自检脚本
+    ├── install_mac.sh                     # macOS 自动识别并部署所有主流 Agent
+    ├── install_win.ps1                    # Windows PowerShell 自动识别并部署所有主流 Agent
+    └── doctor.py                          # 跨平台依赖与多 Agent 环境自检脚本
 ```
 
 ---
 
 ## 伙伴 5 分钟快速上手（macOS / Windows 通用）
 
-### 第 1 步：克隆仓库并一键安装依赖与 Skills
+### 第 1 步：克隆仓库并一键自动部署
 
-**macOS（默认同时安装到 DeepSeek Harness 与 Antigravity）：**
+**macOS：**
 ```bash
 git clone https://github.com/xukangcong2021-a11y/tiktok-shop-ai-video-workflow.git
 cd tiktok-shop-ai-video-workflow
 chmod +x scripts/install_mac.sh
-./scripts/install_mac.sh          # 如果只装给 DeepSeek Harness，可传 ./scripts/install_mac.sh dsh
+./scripts/install_mac.sh          # 默认 auto 自动识别本机所有已装 Agent；也可传 all / dsh / claude / codex / cursor 等
 ```
 
 **Windows（PowerShell）：**
@@ -61,16 +85,14 @@ chmod +x scripts/install_mac.sh
 git clone https://github.com/xukangcong2021-a11y/tiktok-shop-ai-video-workflow.git
 cd tiktok-shop-ai-video-workflow
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\scripts\install_win.ps1         # 如果只装给 DeepSeek Harness，可传 .\scripts\install_win.ps1 -Target dsh
+.\scripts\install_win.ps1         # 默认 auto 自动识别本机所有已装 Agent；也可传 -Target dsh / claude / codex / all 等
 ```
 
 安装脚本会自动完成：
-1. 将 `product-video-vault`、`product-intel-template`、`viral-video-pool` 三个核心 Skill 同步部署到：
-   - **DeepSeek Harness (`dsh`)**：`~/.dsh/skills/` 与 `~/.agents/skills/`（Windows 为 `%USERPROFILE%\.dsh\skills\` 与 `%USERPROFILE%\.agents\skills\`）
-   - **Antigravity**：`~/.gemini/config/skills/`（Windows 为 `%USERPROFILE%\.gemini\config\skills\`）
+1. 将 3 个核心 Skills 安装到通用跨 Agent 目录 `~/.agents/skills/`，并**自动检测本机已安装的所有主流 Agent** 同步安装；
 2. 安装媒体处理依赖 `ffmpeg`、`ffprobe`、`yt-dlp`；
 3. 安装离线语音转写引擎（macOS 安装 `mlx-whisper`，Windows 安装 `faster-whisper`）；
-4. 安装 `fastmoss` CLI，并运行 `python3 scripts/doctor.py` 输出环境体检报告。
+4. 安装 `fastmoss` CLI，并运行 `python3 scripts/doctor.py` 输出体检报告。
 
 ---
 
@@ -83,16 +105,13 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
    ```
 2. **安装并登录 `ego-browser`（用于 TikTok 广告户后台出片）**：
    - 安装 Ego Lite 并确保 `ego-browser` 命令在终端可用；
-   - 如使用 **DeepSeek Harness (`dsh`)**，请确认 `ego-browser` Skill 已位于 `~/.dsh/skills/ego-browser` 或 `~/.agents/skills/ego-browser`（安装 Ego Lite 时自带）；
    - 在浏览器中打开并登录你的 TikTok 广告户后台：`https://ads.tiktok.com/creative/creativestudio/create`，确认右上角有可用 Credits 积分；
    - 查看本机 Profile 名称（后续填入任务参数区）：
      ```bash
      ego-browser nodejs -e 'console.log(await profiles())'
      ```
-3. **（可选）配置 Sorftime MCP 与飞书 `lark-mcp`**：
-   - **DeepSeek Harness (`dsh`) 用户**：打开 [`config/dsh_cordis.patch.example.yml`](config/dsh_cordis.patch.example.yml)，将 `YOUR_SORFTIME_API_KEY`、`YOUR_FEISHU_APP_ID`、`YOUR_FEISHU_APP_SECRET` 替换为真实凭证后，合并到 `~/.dsh/cordis.patch.yml`（Windows 为 `%USERPROFILE%\.dsh\cordis.patch.yml`）并重启 `dsh`。配置成功后工具会自动暴露为 `mcp__sorftime__*` 与 `mcp__lark__*`。
-   - **Antigravity 用户**：参考 [`config/mcp_config.example.json`](config/mcp_config.example.json) 合并到 MCP 配置文件中。
-   - **安全提醒**：切勿把真实密钥提交回 Git！
+3. **（可选）按你使用的 Agent 配置 Sorftime MCP 与飞书 `lark-mcp`**：
+   - 对照上方「主流 AI Agent 全兼容配置对照表」，将对应模板中的 `YOUR_SORFTIME_API_KEY`、`YOUR_FEISHU_APP_ID`、`YOUR_FEISHU_APP_SECRET` 替换为真实凭证并合并到本机配置即可（**切勿把真实密钥提交回 Git**）。
 
 ---
 
@@ -100,7 +119,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 1. 打开 [`prompts/universal-3stage-workflow.md`](prompts/universal-3stage-workflow.md)；
 2. 按需修改开头的「任务参数区」（也可直接参考 `prompts/examples/` 中的西班牙女鞋、美国居家、英国美妆示例）；
-3. 整段发送给 **DeepSeek Harness (`dsh`)** 或 **Antigravity**，即可自动在桌面 `爆款弹药库/<站点><类目>_<YYYYMMDD>/` 下产出完整物料：
+3. 整段发送给你的 AI Agent，即可自动在桌面 `爆款弹药库/<站点><类目>_<YYYYMMDD>/` 下产出完整物料：
    - `01_商品底图_垫图/`：每款 2 张无脸高清底图（`@Image1`、`@Image2`）
    - `02_达人原片与关键帧/`：对标原片、带时间戳关键帧拼图、`转写汇总.md`
    - `03_对应提示词库/`：每款 3 条 Clipcat 9 模块执行提示词（`.md` + `prompts_index.json`）

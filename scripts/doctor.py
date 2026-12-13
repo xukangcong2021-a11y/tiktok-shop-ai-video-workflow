@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-platform environment checker for TikTok Shop AI Video Workflow (DeepSeek Harness & Antigravity)."""
+"""Cross-platform environment checker for TikTok Shop AI Video Workflow (all mainstream AI agents)."""
 
 import importlib.util
 import platform
@@ -21,7 +21,7 @@ def check_py_pkg(module_name: str) -> bool:
 def main() -> int:
     system = platform.system()
     print(f"OS: {system} ({platform.machine()}) | Python: {platform.python_version()}")
-    print("-" * 64)
+    print("-" * 68)
 
     checks = [
         ("ffmpeg", *check_cmd("ffmpeg")),
@@ -37,10 +37,6 @@ def main() -> int:
         print(f"{icon} {label:<16} {detail}")
         if not ok:
             all_ok = False
-
-    # Optional agent CLI detection
-    dsh_ok, dsh_path = check_cmd("dsh")
-    print(f"{'✅' if dsh_ok else 'ℹ️'} {'DeepSeek dsh':<16} {dsh_path if dsh_ok else '未在 PATH 检测到（如用 Antigravity 可忽略）'}")
 
     # Whisper check
     if system == "Darwin":
@@ -62,29 +58,39 @@ def main() -> int:
         except Exception:
             print("⚠️ FastMoss 登录态    检测超时或未登录，请运行: fastmoss login --oauth")
 
-    # Skills check across DeepSeek Harness (~/.dsh/skills, ~/.agents/skills) and Antigravity (~/.gemini/config/skills)
-    print("-" * 64)
+    # Skills check across all mainstream AI agents
+    print("-" * 68)
+    print("已检测到的 Agent Skills 目录：")
+    home = Path.home()
     roots = [
-        ("DeepSeek Harness (~/.dsh/skills)", Path.home() / ".dsh" / "skills"),
-        ("Shared Agents (~/.agents/skills)", Path.home() / ".agents" / "skills"),
-        ("Antigravity (~/.gemini/config/skills)", Path.home() / ".gemini" / "config" / "skills"),
+        ("Universal (~/.agents/skills)", home / ".agents" / "skills"),
+        ("Claude Code (~/.claude/skills)", home / ".claude" / "skills"),
+        ("OpenAI Codex (~/.codex/skills)", home / ".codex" / "skills"),
+        ("Cursor (~/.cursor/skills)", home / ".cursor" / "skills"),
+        ("DeepSeek Harness (~/.dsh/skills)", home / ".dsh" / "skills"),
+        ("Antigravity (~/.gemini/config/skills)", home / ".gemini" / "config" / "skills"),
+        ("Gemini CLI (~/.gemini/skills)", home / ".gemini" / "skills"),
+        ("OpenCode (~/.config/opencode/skills)", home / ".config" / "opencode" / "skills"),
+        ("Windsurf (~/.codeium/windsurf/skills)", home / ".codeium" / "windsurf" / "skills"),
+        ("OpenClaw (~/.openclaw/skills)", home / ".openclaw" / "skills"),
+        ("WorkBuddy/CodeBuddy (~/.codebuddy/skills)", home / ".codebuddy" / "skills"),
     ]
     required_skills = ("product-video-vault", "product-intel-template", "viral-video-pool")
-    any_root_complete = False
+    ready_count = 0
     for label, root in roots:
         found = [sk for sk in required_skills if (root / sk / "SKILL.md").is_file()]
         if len(found) == len(required_skills):
-            any_root_complete = True
-            print(f"✅ {label}: 3/3 Skills 就绪")
-        else:
-            print(f"ℹ️ {label}: {len(found)}/3 Skills")
+            ready_count += 1
+            print(f"  ✅ {label}: 3/3 Skills 就绪")
+        elif root.parent.exists():
+            print(f"  ⚠️ {label}: {len(found)}/3 Skills（目录存在但未装齐）")
 
-    if not any_root_complete:
+    if ready_count == 0:
         all_ok = False
-        print("❌ 尚未在任何 Agent Skills 目录检测到完整的 3 个核心 Skills，请先运行 install_mac.sh / install_win.ps1")
+        print("  ❌ 尚未在任何 Agent Skills 目录检测到完整的 3 个核心 Skills，请先运行 install_mac.sh / install_win.ps1")
 
-    print("-" * 64)
-    print("🎉 所有核心依赖已就绪！" if all_ok else "⚠️ 存在缺失项，请按上方提示补装后再运行工作流。")
+    print("-" * 68)
+    print("🎉 所有核心依赖与至少 1 个 Agent 环境已就绪！" if all_ok else "⚠️ 存在缺失项，请按上方提示补装后再运行工作流。")
     return 0 if all_ok else 1
 
 

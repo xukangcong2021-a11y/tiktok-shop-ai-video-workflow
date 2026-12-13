@@ -1,0 +1,11 @@
+---
+description: TikTok Shop universal 3-stage AI video workflow rules (product scouting, viral video vault, Symphony Creative Studio)
+globs:
+alwaysApply: true
+---
+
+执行 TikTok Shop 选品、爆款视频弹药库或 AI 批量出片任务时，请严格遵循本仓库 `AGENTS.md`、`prompts/universal-3stage-workflow.md` 及 `skills/` 下三个核心 `SKILL.md` 规范：
+1. 选品优先调用 `fastmoss` CLI / Sorftime MCP（省额度模式），自动去重历史弹药库；
+2. 下载原片并运行 `viral-video-pool` 抽帧与本地 Whisper 转写；
+3. 按 Clipcat 9 模块输出目标市场地道母语提示词，绑定 `@Image1`/`@Image2`，严禁人脸垫图并标注 3 秒真机替换镜头；
+4. 出片仅限通过 `ego-browser` 操作 TikTok Symphony Creative Studio，遇登录过期/验证码/额度不足立即熔断。
