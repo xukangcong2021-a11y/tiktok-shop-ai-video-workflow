@@ -28,3 +28,24 @@ config/mcp_config.json
 *.mp3
 output/
 vault_output/
+
+# Keep only the blank root template under version control
+!/.env.example
+.envrc
+.cache/
+cache/
+video_cache/
+image_cache/
+media_cache/
+generated_videos/
+generated_images/
+outputs/
+01_商品底图_垫图/
+02_达人原片与关键帧/
+04_AI生成待审成片/
+logs/
+*.log
+*.log.*
+debug.log*
+*.tmp
+feishu_sync_payload.json
